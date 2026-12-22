@@ -12,7 +12,7 @@ class Text : public RenderTexture
 public:
 	Text(const std::string& sFont, int pt, const std::string& sText = "");
 	Text(const Text& other);
-	Text(Text&& other);
+	Text(Text&& other) noexcept;
 	~Text();
 
 	static void LoadFont(const std::string& pRenderer, int pt);
