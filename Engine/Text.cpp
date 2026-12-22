@@ -110,7 +110,7 @@ bool Text::Generate()
 {
 	Free();
 	if (m_sText == "") { return true; }
-	SDL_Surface* textSurface = TTF_RenderText_Solid(m_pFont, m_sText.c_str(), m_tColour);
+	SDL_Surface* textSurface = TTF_RenderText_Blended(m_pFont, m_sText.c_str(), m_tColour);
 	if (textSurface == nullptr)
 	{
 		printf("Failed to render text surface! SDL_ttf Error: %s\n", TTF_GetError());
