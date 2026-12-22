@@ -111,10 +111,10 @@ public:
 	{
 		return (x * x) + (y * y);
 	}
-	template <typename T>
-	Vector2<T> cast() const
+	template <typename _Ty>
+	Vector2<_Ty> cast() const
 	{
-		return Vector2<T>{static_cast<T>(x), static_cast<T>(y)};
+		return Vector2<_Ty>{static_cast<_Ty>(x), static_cast<_Ty>(y)};
 	}
 	// rotate an amount of radians
 	Vector2<T>& Rotate(float theta)

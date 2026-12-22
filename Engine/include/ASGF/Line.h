@@ -14,7 +14,7 @@ struct Line
 	T y2 = 0;
 
 	template<NumericType _Ty>
-	Line<T>(Vector2<_Ty> start, Vector2<_Ty> end);
+	Line(Vector2<_Ty> start, Vector2<_Ty> end);
 
 	template<NumericType _Ty>
 	bool Intersects(const Line<_Ty>& other) const;
