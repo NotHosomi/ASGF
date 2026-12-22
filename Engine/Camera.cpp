@@ -1,8 +1,8 @@
-#include "include\ASGF\Camera.h"
+#include "include/ASGF/Camera.h"
 #include <iostream>
-#include "include\ASGF\Input.h"
-#include "include\ASGF\Frames.h"
-#include "include\ASGF\Window.h"
+#include "include/ASGF/Input.h"
+#include "include/ASGF/Frames.h"
+#include "include/ASGF/Window.h"
 
 Camera* Camera::GetMainCamera()
 {

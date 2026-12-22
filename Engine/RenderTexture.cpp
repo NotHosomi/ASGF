@@ -1,10 +1,10 @@
-#include "include\ASGF\RenderTexture.h"
+#include "include/ASGF/RenderTexture.h"
 
 #include <SDL.h>
 #include <exception>
 #include <string>
 
-#include "include\ASGF\Camera.h"
+#include "include/ASGF/Camera.h"
 
 Vector2<float> RenderTexture::ms_tDefaultOrigin = { 0.5f, 0.5f };
 

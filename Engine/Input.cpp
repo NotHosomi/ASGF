@@ -1,6 +1,6 @@
-#include "include\ASGF\Input.h"
+#include "include/ASGF/Input.h"
 #include <cassert>
-#include "include\ASGF\Coords.h"
+#include "include/ASGF/Coords.h"
 
 Input* Input::m_pInstance = nullptr;
 
