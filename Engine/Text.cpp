@@ -124,7 +124,8 @@ bool Text::Generate()
 		printf("Failed to create texture from rendered text! SDL_ttf Error: %s\n", TTF_GetError());
 		return false;
 	}
-	TTF_SizeText(m_pFont, m_sText.c_str(), &m_nWidth, &m_nWidth);
+	TTF_SizeText(m_pFont, m_sText.c_str(), &m_nWidth, &m_nHeight);
+	m_tClip = { 0, 0, m_nWidth, m_nHeight };
 	return true;
 }
 
