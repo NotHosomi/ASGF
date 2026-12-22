@@ -120,11 +120,11 @@ template<typename Tile_t> requires std::is_base_of_v<ASGF::GridTileBase, Tile_t>
 inline Tile_t* Grid<Tile_t>::GetTile(GridCoord tCoord)
 {
 	int index = GridCoordToIndex(tCoord);
-	if (index > m_vTiles.size()) [[unlikely]]
+	if (index >= m_vTiles.size()) [[unlikely]]
 	{
 		return nullptr;
 	}
-	return m_vTiles[index];
+	return &m_vTiles[index];
 }
 
 template<typename Tile_t> requires std::is_base_of_v<ASGF::GridTileBase, Tile_t>
