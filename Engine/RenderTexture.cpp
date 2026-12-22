@@ -3,6 +3,8 @@
 #include <SDL.h>
 #include <exception>
 #include <string>
+#include <cstring>
+#include <stdexcept>
 
 #include "include/ASGF/Camera.h"
 
@@ -67,7 +69,7 @@ void RenderTexture::Render()
 	if (SDL_RenderCopyEx(ms_pRenderer, m_pTexture, &m_tClip, &renderQuad, m_fAngle, &center, m_eFlip) < 0)
 	{
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "SDL Error - texture render", SDL_GetError(), nullptr);
-		throw std::exception(SDL_GetError());
+		throw std::runtime_error(SDL_GetError());
 	}
 }
 

@@ -55,7 +55,7 @@ void Text::LoadFont(const std::string& sFontName, int pt)
 	{
 		std::cout << "TTF Error - Loading font\t" << TTF_GetError() << std::endl;
 		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "TTF Error - Loading font", TTF_GetError(), nullptr);
-		throw std::exception(TTF_GetError());
+		throw std::runtime_error(TTF_GetError());
 	}
 	ms_mFonts.insert({{ sFontName, pt }, pFont});
 }
