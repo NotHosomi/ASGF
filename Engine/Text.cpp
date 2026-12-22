@@ -19,7 +19,7 @@ Text::Text(const std::string& sFont, int pt, const std::string& sText)
 Text::Text(const Text& other)
 {
 	memcpy(this, &other, sizeof(Text));
-	m_sText = other.m_sText;
+	m_sText = std::string(other.m_sText);
 	m_pTexture = nullptr;
 	Generate();
 	m_nWidth = other.m_nWidth;
@@ -29,7 +29,7 @@ Text::Text(const Text& other)
 Text::Text(Text&& other) noexcept
 {
 	memcpy(this, &other, sizeof(Text));
-	m_sText = other.m_sText;
+	m_sText = std::string(other.m_sText);
 	other.m_pTexture = nullptr;
 }
 

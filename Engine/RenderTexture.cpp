@@ -15,7 +15,7 @@ RenderTexture::RenderTexture(RenderTexture&& other) noexcept :
 {
 	SDL_Texture* temp = other.m_pTexture;
 	other.m_pTexture = nullptr;
-	std::memcpy(this, &other, sizeof(RenderGeneric));
+	std::memcpy(this, &other, sizeof(RenderTexture));
 	this->m_pTexture = temp;
 	temp = nullptr;
 }
@@ -23,7 +23,7 @@ RenderTexture::RenderTexture(RenderTexture&& other) noexcept :
 RenderTexture::RenderTexture(const RenderTexture& other) :
 	RenderGeneric(other)
 {
-	std::memcpy(this, &other, sizeof(RenderGeneric));
+	std::memcpy(this, &other, sizeof(RenderTexture));
 	this->m_pTexture = nullptr;
 }
 
