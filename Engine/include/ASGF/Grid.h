@@ -74,8 +74,8 @@ inline Grid<Tile_t>::Grid(int nCols, int nRows, int nTileWidth, int nTileHeight,
 	for (int y = 0; y < nRows; ++y)
 	{
 		m_vRowLines.emplace_back(
-			{m_tOriginPos.x, m_tOriginPos.y + y*nTileHeight},
-			{m_tOriginPos.x + nRows*nTileWidth, m_tOriginPos.y + y*nTileHeight});
+			Vector2<int>{m_tOriginPos.x, m_tOriginPos.y + y*nTileHeight},
+			Vector2<int>{m_tOriginPos.x + nRows*nTileWidth, m_tOriginPos.y + y*nTileHeight});
 		for (int x = 0; x < nCols; ++x)
 		{
 			if (hTileConstruction != nullptr)
@@ -181,7 +181,7 @@ inline int Grid<Tile_t>::WorldCoordToIndex(WorldCoord tCoord)
 	gcoord.x *= tileDims.x;
 	gcoord.y *= tileDims.y;
 	gcoord += m_tOriginPos;
-	return m_tOriginPos;
+	return GridCoordToIndex(m_tOriginPos);
 }
 
 template<typename Tile_t> requires std::is_base_of_v<ASGF::GridTileBase, Tile_t>
