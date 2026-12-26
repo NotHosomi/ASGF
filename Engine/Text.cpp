@@ -17,20 +17,19 @@ Text::Text(const std::string& sFont, int pt, const std::string& sText)
 }
 
 Text::Text(const Text& other)
+	: RenderTexture(other)
+	, m_pFont(other.m_pFont)
+	, m_sText(other.m_sText)
 {
-	memcpy(this, &other, sizeof(Text));
-	m_sText = std::string(other.m_sText);
-	m_pTexture = nullptr;
 	Generate();
-	m_nWidth = other.m_nWidth;
-	m_nHeight = other.m_nHeight;
 }
 
 Text::Text(Text&& other) noexcept
+	: RenderTexture(std::move(other))
+	, m_pFont(other.m_pFont)
+	, m_sText(std::move(other.m_sText))
 {
-	memcpy(this, &other, sizeof(Text));
-	m_sText = std::string(other.m_sText);
-	other.m_pTexture = nullptr;
+	other.m_pFont = nullptr;
 }
 
 Text::~Text()
