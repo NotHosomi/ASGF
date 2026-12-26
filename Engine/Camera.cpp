@@ -117,7 +117,7 @@ void Camera::SetBounds(float nMinX, float nMinY, float nMaxX, float nMaxY)
     m_tBoundsLower.x = nMinX;
     m_tBoundsLower.y = nMinY;
     m_tBoundsUpper.x = nMaxX;
-    m_tBoundsUpper.y = nMaxX;
+    m_tBoundsUpper.y = nMaxY;
     if (m_bUseBounds)
     {
         SetPos(m_fX, m_fY);
